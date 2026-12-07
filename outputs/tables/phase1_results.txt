@@ -1,0 +1,79 @@
+==============================================================================
+PHASE 1  |  Occupation-level AI-exposure DiD / event study around ChatGPT
+Genuine data: BLS OEWS 2019/2021/2022/2023/2024  x  Eloundou et al. (2024) LLM exposure
+==============================================================================
+Panel: 708 occupations x 5 years = 3540 obs
+Employment covered (2024): 133,699,600 jobs
+
+------------------------------------------------------------------------------
+A. DESCRIPTIVE: raw employment & wage growth by pre-shock (2022) exposure tercile
+------------------------------------------------------------------------------
+
+Total employment by exposure tercile (millions):
+  Low   2019=34.66  2022=32.98  2024=34.33   growth 2022->2024:  +4.1%
+  Mid   2019=53.80  2022=54.31  2024=56.67   growth 2022->2024:  +4.3%
+  High  2019=41.35  2022=41.64  2024=42.71   growth 2022->2024:  +2.6%
+
+Mean annual wage by exposure tercile ($):
+  Low   2022=$ 52,124  2024=$ 56,631   wage growth: +8.6%
+  Mid   2022=$ 70,809  2024=$ 77,401   wage growth: +9.3%
+  High  2022=$ 84,270  2024=$ 89,853   wage growth: +6.6%
+
+------------------------------------------------------------------------------
+B. EVENT STUDY (TWFE occ+year, base 2022, cluster-robust SE by occupation)
+   coef = differential change per +1 SD LLM exposure vs 2022 base
+   2019/2021 = pre-trend (placebo);  2023/2024 = post-ChatGPT (two post points)
+------------------------------------------------------------------------------
+
+Outcome = log employment:
+  exp x 2019 beta=-0.0394 se=0.0089 p=0.000  *  <- pre-trend (placebo, want ~0)
+  exp x 2021 beta=-0.0097 se=0.0053 p=0.066     <- pre-trend (placebo, want ~0)
+  exp x 2023 beta=+0.0011 se=0.0038 p=0.762     <- POST-ChatGPT effect
+  exp x 2024 beta=+0.0077 se=0.0059 p=0.190     <- POST-ChatGPT effect
+
+Outcome = log mean wage:
+  exp x 2019 beta=+0.0146 se=0.0041 p=0.000  *  <- pre-trend (placebo, want ~0)
+  exp x 2021 beta=+0.0042 se=0.0035 p=0.224     <- pre-trend (placebo, want ~0)
+  exp x 2023 beta=-0.0034 se=0.0018 p=0.066     <- POST-ChatGPT effect
+  exp x 2024 beta=-0.0092 se=0.0026 p=0.000  *  <- POST-ChatGPT effect
+
+------------------------------------------------------------------------------
+C. BINARY DiD  (High vs Low exposure tercile) x Post(2023-24), TWFE + cluster SE
+------------------------------------------------------------------------------
+  log employment : DiD = +0.0521  (+5.4%)  se=0.0151  p=0.001  SIGNIFICANT*
+  log wage       : DiD = -0.0308  (-3.0%)  se=0.0050  p=0.000  SIGNIFICANT*
+
+------------------------------------------------------------------------------
+D. PLACEBO: fake shock in 2021, pre-period only (2019/2021/2022)
+------------------------------------------------------------------------------
+  placebo exp x fake_post(2021): beta=+0.0345  p=0.000  (WARN sig.)
+
+------------------------------------------------------------------------------
+E. ROBUSTNESS: alternative exposure (2024 post effect on log emp)
+------------------------------------------------------------------------------
+  beta / human labels (primary)   : 2024 beta=+0.0077  p=0.190
+  alpha = direct LLM only         : 2024 beta=+0.0072  p=0.239
+
+------------------------------------------------------------------------------
+F. HETEROGENEITY: exposure effect by wage tercile (binary DiD, log emp)
+------------------------------------------------------------------------------
+  LowWage  : DiD(log emp)=-0.0191  p=0.580  (n_occ=165)
+  MidWage  : DiD(log emp)=+0.0059  p=0.832  (n_occ=145)
+  HighWage : DiD(log emp)=-0.0037  p=0.883  (n_occ=161)
+
+------------------------------------------------------------------------------
+G. COVID-CLEAN WINDOW (drop 2019) + EMPLOYMENT-WEIGHTED robustness
+   window 2021/2022/2023/2024; base 2022; pre-trend=2021; post=2023 & 2024
+------------------------------------------------------------------------------
+
+  log employment (unweighted):
+    2021 pre-trend: -0.0097 (p=0.075)   2023: +0.0011 (p=0.769)   2024: +0.0077 (p=0.204)
+  log employment (employment-weighted):
+    2021 pre-trend: +0.0063 (p=0.142)   2023: -0.0027 (p=0.493)   2024: -0.0072 (p=0.298)
+
+  log wage (unweighted):
+    2021 pre-trend: +0.0044 (p=0.225)   2023: -0.0034 (p=0.075)   2024: -0.0092 (p=0.000)
+  log wage (employment-weighted):
+    2021 pre-trend: +0.0044 (p=0.009)   2023: -0.0055 (p=0.000)   2024: -0.0095 (p=0.000)
+
+Figures -> outputs/figures/   Tables -> outputs/tables/

@@ -1,0 +1,57 @@
+==============================================================================
+A. EVENT STUDY, base = 2019 (last clean pre-COVID year)
+   pre-period 2016-2018 tests parallel trends; 2021 = COVID; 2023-24 = post-ChatGPT
+==============================================================================
+
+  [RAW exposure] log EMPLOYMENT (base 2019):
+     2016: +0.0024 (p=0.731)   pre
+     2017: +0.0067 (p=0.243)   pre
+     2018: +0.0049 (p=0.114)   pre
+     2021: +0.0268 (p=0.000) * COVID
+     2022: +0.0353 (p=0.000) * POST
+     2023: +0.0380 (p=0.000) * POST
+     2024: +0.0446 (p=0.000) * POST
+
+  [RAW exposure] log WAGE (base 2019):
+     2016: +0.0117 (p=0.000) * pre
+     2017: +0.0069 (p=0.000) * pre
+     2018: +0.0050 (p=0.000) * pre
+     2021: -0.0104 (p=0.000) * COVID
+     2022: -0.0152 (p=0.000) * POST
+     2023: -0.0187 (p=0.000) * POST
+     2024: -0.0246 (p=0.000) * POST
+
+  [PURIFIED (AI-specific)] log EMPLOYMENT (base 2019):
+     2016: -0.0064 (p=0.502)   pre
+     2017: -0.0020 (p=0.811)   pre
+     2018: +0.0023 (p=0.426)   pre
+     2021: +0.0247 (p=0.008) * COVID
+     2022: +0.0274 (p=0.005) * POST
+     2023: +0.0283 (p=0.005) * POST
+     2024: +0.0353 (p=0.001) * POST
+
+  [PURIFIED (AI-specific)] log WAGE (base 2019):
+     2016: +0.0077 (p=0.000) * pre
+     2017: +0.0047 (p=0.008) * pre
+     2018: +0.0045 (p=0.000) * pre
+     2021: -0.0084 (p=0.000) * COVID
+     2022: -0.0138 (p=0.057)   POST
+     2023: -0.0158 (p=0.010) * POST
+     2024: -0.0175 (p=0.001) * POST
+
+==============================================================================
+B. PRE-TREND-ROBUST BREAK TEST
+   Model: outcome ~ occ FE + year FE + exposure*trend + exposure*Post(2023-24)
+   exposure*trend absorbs any smooth pre-existing divergence;
+   exposure*Post = the ChatGPT BREAK beyond that trend. THIS is the causal test.
+==============================================================================
+
+  [RAW exposure]
+     log EMPLOYMENT: pre-trend/yr=+0.0052(p=0.005)   ChatGPT BREAK=+0.0047(p=0.298) -> no break beyond trend
+     log WAGE: pre-trend/yr=-0.0045(p=0.000)   ChatGPT BREAK=-0.0004(p=0.853) -> no break beyond trend
+
+  [PURIFIED (AI-specific)]
+     log EMPLOYMENT: pre-trend/yr=+0.0055(p=0.001)   ChatGPT BREAK=-0.0005(p=0.924) -> no break beyond trend
+     log WAGE: pre-trend/yr=-0.0036(p=0.004)   ChatGPT BREAK=+0.0010(p=0.791) -> no break beyond trend
+
+saved -> outputs/tables/break_test.txt
